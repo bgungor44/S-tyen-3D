@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300">
+  <rect width="200" height="300" fill="#ffffff"/>
+  <!-- Baş -->
+  <circle cx="100" cy="60" r="24" fill="none" stroke="#111111" stroke-width="6"/>
+  <!-- Gövde -->
+  <line x1="100" y1="84" x2="100" y2="185" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+  <!-- Kollar -->
+  <line x1="100" y1="112" x2="55" y2="155" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+  <line x1="100" y1="112" x2="145" y2="155" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bacaklar -->
+  <line x1="100" y1="185" x2="65" y2="260" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+  <line x1="100" y1="185" x2="135" y2="260" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+</svg>

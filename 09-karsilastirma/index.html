@@ -1,0 +1,59 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pudra · RIFE ve Optical Flow</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1320px,94%);background:#fffcf9;color:#38272d;font:15px/1.45 "Segoe UI",sans-serif}
+header,nav,.bar,.row,footer,.modes{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #eadeda;padding:16px 0}header b,h1{font:normal 28px Georgia;letter-spacing:-.8px}h1{font-size:clamp(26px,3vw,42px);margin:0}button,a,input{font:inherit;cursor:pointer;color:inherit}a{text-underline-offset:4px}small{font-size:11px;color:#815955;letter-spacing:1.5px;font-weight:600}nav{margin:18px 0}.modes{gap:4px;background:#f3ece9;padding:4px;border-radius:32px}button{border-radius:40px;border:1px solid #e7dbd7;padding:8px 15px;background:transparent}button:hover{background:#f5ece7}.modes button{border:none}button[aria-pressed=true],#play{background:#452935;color:white}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center}figure{margin:0;min-width:0}figure b{font-size:17px;font-weight:600}figcaption{padding:10px;position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:1}figure{position:relative;background:#f8f7f6;border-radius:18px;overflow:hidden}canvas{width:100%;height:min(43vw,54vh);display:block;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.bar{margin:16px 0 8px}.bar input{flex:1;min-width:50px;accent-color:#8c4858;cursor:ew-resize}.bar button{height:40px;min-width:42px;padding:0 12px}#play{min-width:102px}output{font-variant-numeric:tabular-nums;min-width:58px;text-align:right}#type{color:#7b484d;font-size:14px;min-width:90px}p{color:#725c62;margin:10px 0}.row{flex-wrap:wrap;justify-content:flex-start;gap:6px}.row button{font-size:13px;padding:6px 13px}footer{border-top:1px solid #eadeda;margin-top:18px;padding:16px 0;font-size:13px;flex-wrap:wrap}
+@media(max-width:760px){header{padding:10px 0}header b{font-size:22px}body{font-size:13px}main{gap:5px}nav{align-items:flex-start;flex-direction:column;margin:12px 0}button{padding:7px 10px}figure{border-radius:9px}figure b{font-size:13px}figcaption{padding:4px;background:#f7f5f4;position:static}canvas{height:46vw}.bar{gap:4px;flex-wrap:wrap}.bar button{min-width:34px;height:36px;padding:0 8px}#play{min-width:70px}#type{min-width:auto}output{min-width:44px}.row button{font-size:12px;padding:6px 9px}small{font-size:10px}}
+</style>
+<header><b>Sütyen 3D</b><small>PUDRA &nbsp; / &nbsp; 96 KARE</small></header>
+<nav><h1>Ara kare karşılaştırması</h1><div class="modes"><button aria-pressed="true">Tümü</button><button>Askılar</button><button>Kaplar</button><button>Dikişler</button></div></nav>
+<main><figure><figcaption><b>RIFE 4.6</b></figcaption><canvas aria-label="RIFE ile döndür"></canvas></figure><figure><figcaption><b>Optical Flow</b></figcaption><canvas aria-label="Optical Flow ile döndür"></canvas></figure></main>
+<div class="bar"><button id="play">▶ Oynat</button><button id="left" aria-label="Önceki kare">←</button><input aria-label="Kare" type="range" min="1" max="96" value="6"><button id="right" aria-label="Sonraki kare">→</button><output>6 / 96</output><span id="type">Ara kare</span></div>
+<p>İki ürünü birlikte döndürmek için birini sürükle. Ok tuşlarıyla kare kare ilerleyebilirsin.</p>
+<div class="row"><button data-j="0">Ön · 1</button><button data-j="14">Askı · 15</button><button data-j="24">Kap · 25</button><button data-j="33">Yan bant · 34</button><button data-j="48">Arka · 49</button><button id="source">En yakın kaynak</button></div>
+<footer><span>10 ortak kaynak + 86 ara kare · Çift yönlü DIS optik akış ve RIFE 4.6</span><a href="../index.html">Ürün sayfasına dön ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const cv=all('canvas'),modes=all('.modes button'),keys=[0,10,19,29,38,48,58,67,77,86],cache=new Map()
+let i=5,mode=0,timer,drag,version=0,restore=null
+function load(k){
+ k=(k+96)%96
+ if(cache.has(k))return cache.get(k)
+ const pair=Promise.all(['rife','flow'].map(folder=>new Promise((resolve,reject)=>{
+ let a=new Image(),path=folder+'/'+String(k).padStart(2,'0')+'.webp';a.onload=()=>resolve(a);a.onerror=reject;a.src=path
+ })))
+ cache.set(k,pair)
+ if(cache.size>32)for(let idx of cache.keys())if(Math.min(Math.abs(idx-i),96-Math.abs(idx-i))>11)cache.delete(idx)
+ return pair
+}
+function paint(canvas,pic){
+ let w=canvas.width=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio)),h=canvas.height=Math.round(canvas.clientHeight*Math.min(2,devicePixelRatio)),ctx=canvas.getContext('2d')
+ let [sx,sy,sw,sh]=[[0,0,720,720],[50,29,620,350],[28,262,664,415],[215,377,290,254]][mode]
+ let top=innerWidth>760?Math.round(38*h/canvas.clientHeight):0
+ let sc=Math.min(w/sw,(h-top)/sh)
+ ctx.fillStyle='#f8f7f6';ctx.fillRect(0,0,w,h);ctx.imageSmoothingQuality='high'
+ ctx.drawImage(pic,sx,sy,sw,sh,(w-sw*sc)/2,top+(h-top-sh*sc)/2,sw*sc,sh*sc)
+}
+async function show(n){
+ i=(n%96+96)%96;let v=++version;let k=i
+ const pair=await load(k);if(v!==version)return
+ cv.forEach((c,j)=>paint(c,pair[j]))
+ $('input').value=k+1;$('output').textContent=(k+1)+' / 96';$('#type').textContent=keys.includes(k)?'Kaynak kare':'Ara kare'
+ $('#source').textContent=restore===null?'En yakın kaynak':'Ara kareye dön'
+ for(let j=1;j<=4;j++){load(k+j);load(k-j)}
+}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='▶ Oynat'}
+function seek(n){stop();restore=null;show(n)}
+modes.forEach((b,j)=>b.onclick=()=>{mode=j;modes.forEach(el=>el.setAttribute('aria-pressed',b===el));show(i)})
+$('#play').onclick=()=>{if(timer)return stop();restore=null;$('#play').textContent='Ⅱ Durdur';timer=setInterval(()=>show(i+1),100)}
+$('#left').onclick=()=>seek(i-1);$('#right').onclick=()=>seek(i+1);$('input').oninput=e=>seek(e.target.value-1)
+all('[data-j]').forEach(b=>b.onclick=()=>seek(+b.dataset.j))
+$('#source').onclick=()=>{stop();if(restore!==null)return seek(restore);if(keys.includes(i))return;restore=i;let dist=k=>Math.min(Math.abs(k-i),96-Math.abs(k-i));show(keys.reduce((a,b)=>dist(a)<=dist(b)?a:b))}
+for(let c of cv){c.onpointerdown=e=>{if(!e.isPrimary)return;stop();drag=[i,e.clientX];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(!drag||!e.isPrimary)return;let n=drag[0]+Math.round((e.clientX-drag[1])*96/Math.max(370,c.clientWidth));if((n%96+96)%96!==i)seek(n)}
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>drag=null}
+document.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();seek(i+(e.key==='ArrowRight'?1:-1))}}
+window.onresize=()=>show(i);document.onvisibilitychange=()=>{if(document.hidden)stop()};show(i)
+</script></html>

@@ -1,0 +1,3 @@
+HATA
+Hata Kodu: INTERNAL (HTTP 500 / code 500)
+Hata Mesajı: Encountered error in tool execution: image failed to generate: transport error (Internal, HTTP 500): Internal error encountered.: INTERNAL (code 500): Internal error encountered.

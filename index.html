@@ -1,0 +1,45 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sütyen 3D · Pudra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffdfb;color:#38272b;font:15px/1.55 'Segoe UI',sans-serif}header,main,footer{width:min(1220px,92%);margin:auto}header,footer,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}header{padding:22px 0;border-bottom:1px solid #e9dfdb}b{font:29px Georgia;letter-spacing:-1.3px}small,header span{font:600 11px 'Segoe UI';letter-spacing:2px;text-transform:uppercase;color:#895f5b}main{display:grid;grid-template-columns:1.45fr 1fr;gap:6%;align-items:center;padding:30px 0}section{position:relative;overflow:hidden;border-radius:18px;background:#faf6f5;aspect-ratio:1;width:min(100%,78vh);margin:auto}#view{position:absolute;inset:0;touch-action:none;cursor:zoom-in;overflow:hidden}img{position:absolute;pointer-events:none;user-select:none}#badge,#zoom{position:absolute;top:15px;background:#fffdfbee;border-radius:30px;font-size:12px;padding:7px 13px}#badge{left:15px;pointer-events:none}#zoom{right:15px}nav{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fffdfbf5;border-radius:40px;white-space:nowrap;padding:4px;box-shadow:0 3px 12px #39232410}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:1px solid transparent;border-radius:100px;padding:9px 12px}button:hover{background:#f1e7e4}button[aria-pressed=true],#play{background:#412a31;color:white}nav button{padding:5px 12px}#count{font-size:13px}h1{font:normal clamp(44px,4.6vw,72px)/1 Georgia;letter-spacing:-.045em;margin:16px 0 12px}p{color:#755e61;margin:8px 0 20px}.dot{display:inline-block;background:#d6978e;border-radius:50%;width:15px;height:15px;vertical-align:-2px;margin-right:8px}.options{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 22px}.options button{border-color:#ddd0cd;font-size:14px}hr{border:0;border-top:1px solid #eadfdb;margin:24px 0}#note{font-size:14px;min-height:46px}footer{border-top:1px solid #eadfdb;padding:18px 0;flex-wrap:wrap;font-size:13px;color:#795253}a{text-underline-offset:4px}[hidden]{display:none}article{max-width:465px}
+@media(max-width:780px){header{padding:11px 0}header span{font-size:9px}main{display:flex;flex-direction:column;gap:18px;padding:14px 0}article{width:100%;max-width:none}h1{font-size:39px;margin:8px 0}section{width:min(100%,56vh)}hr{margin:14px 0}.options{margin:10px 0 14px}button{padding:8px 12px}nav{bottom:4px}#badge,#zoom{top:6px;padding:4px 9px}#badge{left:6px}#zoom{right:6px}}
+</style>
+<header><b>Sütyen 3D</b><span>Ürün stüdyosu &nbsp; / &nbsp; 01</span></header>
+<main><section><iframe id="tour" title="Pudra 360°" src="08-omni/index.html" style="width:100%;height:100%;border:0;position:absolute;inset:0;z-index:4"></iframe><div id="view" tabindex="0" aria-label="Ürün görünümü"><img id="pic" draggable="false"></div><span id="badge"></span><button id="zoom">＋ Büyüt</button></section>
+<article><small>Model 01 &nbsp; / &nbsp; 85</small><h1>Fitilli sütyen</h1><div><i class="dot"></i>Pudra</div><hr>
+<p><a href="13-atolye/index.html" style="display:inline-block;padding:12px 19px;border-radius:28px;background:#492432;color:white;text-decoration:none">İki 3B modeli karşılaştır ↗</a></p><p><a href="12-model/index.html" style="background:#622338;color:white;display:inline-block;text-decoration:none;border-radius:28px;padding:12px 19px">İlk 3B model ve 240 kare ↗</a></p><p><a style="color:#67263e;font-weight:600" href="11-doku/index.html">240 kare · Form ve doku karşılaştırması ↗</a></p><a style="display:inline-block;margin:10px 0;background:#592f3c;color:white;padding:10px 16px;border-radius:26px;text-decoration:none" href="10-gelistirilmis/index.html">96 ve 240 kareyi karşılaştır ↗</a><br><small>Mankensiz deneme</small><div class="options"><button>Stüdyo</button><button>360° döndür</button><a style="background:#7b474e;color:white;text-decoration:none;padding:9px 16px;border-radius:28px" href="05-nano-omni/index.html">Omni</a><a style="background:#492432;color:white;padding:9px 16px;border-radius:28px;text-decoration:none" href="09-karsilastirma/index.html">RIFE / Optical Flow ↗</a></div>
+<small>Orijinal fotoğraflar</small><div class="options"><button>Ön</button><button>Çapraz</button><button>Arka</button><button>Kumaş</button><button>Çiçek</button><button>Askı</button></div>
+<p id="note" aria-live="polite"></p><a id="source" target="_blank">Görseli tam boy aç ↗</a></article></main>
+<footer><a href="08-omni/omni.mp4">Yeni Omni · MP4</a><a href="04-arsiv/velia-video-360.html">Video yükle ve incele</a><a href="01-orijinaller/">14 orijinal fotoğraf</a><a href="NOTLAR.txt">Deneme günlüğü</a></footer>
+<script>
+const $=s=>document.querySelector(s), view=$('#view'),pic=$('#pic'),buttons=[...document.querySelectorAll('.options button')];
+const items=[
+['02-denemeler/pudra.png',1,.5,.5,'Manken ve etiket yapay zekâyla kaldırıldı. Fitil sıklığını ve rengi Kumaş sekmesindeki çekimle karşılaştırabilirsin.'],
+null,
+[4,1.59,.475,.55,'Ön çekim. Etiketteki 85 ve kapların altındaki dikiş hattı görülebilir.'],
+[1,1.68,.515,.55,'Çapraz çekim. Kap derinliğini ve yan bandın genişliğini incele.'],
+[5,1.62,.47,.555,'Arka çekim. Askı halkalarını ve kopçanın yerini kontrol et.'],
+[9,2.65,.29,.704,'Orijinal yakın çekim. İnce örgüyü görmek için büyütüp sürükle.'],
+[9,4.2,.62,.70,'Orta çiçek ve köprü dikişi. Etiket fotoğrafta olduğu gibi duruyor.'],
+[5,4.5,.285,.64,'Pudra askının arka bağlantısı. Büyütüp sürükleyerek dikişleri incele.']];
+let mode=0,frame=0,timer,scale=1,x=0,y=0,start;
+function draw(){
+let [src,w,cx,cy]=items[mode],spin=mode===1,j=Math.min(frame,10-frame),h=spin?2:typeof src==='number'?w*4/3:w;
+w*=scale;h*=scale;
+let left=spin?-(j%3):.5-w*cx+x,top=spin?-Math.floor(j/3):.5-h*cy+y;
+Object.assign(pic.style,{width:w*100+'%',height:h*100+'%',left:100*Math.max(1-w,Math.min(0,left))+'%',top:100*Math.max(1-h,Math.min(0,top))+'%',transform:spin&&frame>5?'scaleX(-1)':'none'});
+$('#zoom').textContent=scale===1?'＋ Büyüt':'− Küçült';view.style.cursor=spin?'ew-resize':scale===1?'zoom-in':'grab'
+}
+let tourNote='Yeni Omni videosundan 9 açı ve Nano Banana’dan 1 yan profil. Yatay sürükleyerek döndür.';
+window.addEventListener('message',e=>{if(e.source===$('#tour').contentWindow&&e.data?.tourNote){tourNote=e.data.tourNote;if(mode===1)$('#note').textContent=tourNote}})
+function choose(i){$('#tour').hidden=i!==1;if(i!==1)$('#tour').contentWindow.postMessage('stop','*');mode=i;scale=1;x=y=frame=0;if(i===1){buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#note').textContent=tourNote;$('#source').href='08-omni/index.html';$('#source').textContent='Turu büyük aç ↗';$('#view').inert=true;return}let [src,,, ,note]=items[i];$('#view').inert=false;$('#source').textContent='Görseli tam boy aç ↗';pic.src=typeof src==='number'?'01-orijinaller/WhatsApp Image 2026-12-18 at 16.53.26 ('+src+').jpeg':src;pic.alt='Pudra sütyen · '+buttons[i].innerText;$('#source').href=pic.src;$('#note').textContent=note;$('#badge').textContent=i<2?'Yapay zekâ · Deneme':'Orijinal çekim';$('#zoom').hidden=i===1;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));draw()}
+buttons.forEach((b,k)=>b.onclick=()=>choose(k));choose(location.hash==="#kumas"?5:1)
+function zoom(a=.5,b=.5){if(mode===1)return;scale=scale===1?2.2:1;x=(.5-a)*(scale-1);y=(.5-b)*(scale-1);draw()}
+$('#zoom').onclick=()=>zoom();view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,x,y,frame]};
+view.onpointermove=e=>{if(!start)return;let dx=e.clientX-start[0],dy=e.clientY-start[1],w=view.clientWidth;if(mode===1)frame=((start[4]+Math.round(dx*9/w))%10+10)%10;else if(scale>1){x=start[2]+dx/w;y=start[3]+dy/w}draw()};
+view.onpointerup=e=>{if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<5)zoom(e.offsetX/view.clientWidth,e.offsetY/view.clientHeight);start=null};view.onpointercancel=()=>start=null;
+document.onkeydown=e=>{if(mode===1&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();$('#tour').contentWindow.postMessage(e.key,'*')}if(e.key==='Escape')choose(mode)}
+</script></html>
+
+
+
+

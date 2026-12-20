@@ -1,0 +1,40 @@
+﻿SÜTYEN 3D  /  18 Aralık 2026
+Öncelik, kullanıcının elindeki ürünün dokusunu doğru göstermek.
+
+index.html çevrimdışı açılır. Klasörleri birlikte taşı.
+01-orijinaller içinde 14 WhatsApp fotoğrafının kopyası var. Aynı açıların farklı pozlamaları ve farklı renkler bulunuyor. Pudra için 16.53.26 serisinde (4) ön, (1) çapraz, (5) arka ve askı, (9) kumaş ve çiçek kaynağı. Sayfa bunların kadrajını tarayıcıda ayarlıyor. Orijinal dosyalara filtre uygulanmadı.
+
+00 / Önceki denemeler • 04-arsiv
+Three.js modeli döndürülebiliyor. Doku geçişleri ve askı kalınlığı yetersiz kaldı. Eski stüdyo görselleri farklı bir ürünü temsil ediyor. Video inceleme sayfası, sabit kamerayla çekilen gerçek bir turu yüklemek için hazır.
+
+01 / ImageGen • 02-denemeler/pudra.png
+Manken ve siyah etiketi kaldırılmış temsili katalog görseli. Kaplardaki ince fitillerin yönü ve çiçek görünür. Renk daha pembe, köprü ve askı konumu farklı. Kumaş ve dikiş için orijinal yakın çekime bak.
+
+02 / ImageGen • 02-denemeler/acilar.png
+Altı bakış açısı. Profil ve arka çapraz referansta eksik olduğundan tahmini. Askı ve kopça yerleri değişiyor. İç astar doğrulanamadı. Bu sürüm satış sayfası için onaylanmadı.
+
+03 / 03-video/pudra-test.mp4
+Altı kare ve ters sırada dört aynalı kare. 512 × 512, 5 saniye, sessiz. video.ps1 FFmpeg ile yeniden oluşturur. Yön geçişleri kesikli, kopça aynalanıyor. Turda yakınlaştırma kapalı. Gerçek fotoğraflarda büyütme ve sürükleme açık.
+
+Karşılaştırma ölçütleri
+Aynı açıdaki orijinalle kap derinliğini, fitil sayısını, çiçeğin boyunu, askıların bağlantılarını ve kopçayı karşılaştır. Hareket boyunca bu noktaların şekli veya yeri değişiyorsa deneme olarak sakla.
+
+04 / Gemini Omni • 03-video/omni.mp4
+Gemini web uygulamasında pudra.png kullanıldı. Antigravity CLI yalnızca Hydrogen modellerini listeledi ve Omni aracı sunmadığını bildirdi. Bu denemede Nano Banana kullanılmadı. Gemini arayüzü modelin alt sürümünü belirtmedi.
+https://gemini.google.com/app/38df40ddb7bca417
+10 saniye, 1280 × 720, 24 kare/sn. Kaynak dosya korundu. Oynatıcı sesi kapalı açılır. Sabit kamera ve tek tur istendi. 2–4. saniyede ön ve arka arasında geçiş hızlanıyor, askılar ve yan dikişler değişiyor. Başlangıç ve bitiş aynı kadrajda değil. Sonuç hareket denemesi olarak saklandı.
+Sonraki çekim için sabit ışık ve kamerayla aynı ürünü mankenle birlikte tek tur döndürmek, etiketini önceden çıkarmak ve ayrıca fitil, kopça, çiçek makroları çekmek önerilir.
+
+05 / Nano Banana 3 ve Gemini Omni • 05-nano-omni
+Antigravity CLI içindeki image-generator bir, iki ve üç JPEG ile HTTP 500 döndürdü. Daha küçük PNG ile ön ve çapraz işlemleri de HTTP 500 döndürdü. Hata günlükleri nano-log dosyalarında. CLI görsel üretmedi.
+Gemini web arayüzünde Nano Banana 3 ile ön, çapraz ve arka görseller aynı sohbette oluşturuldu. Kaynaklar ref klasöründe, yeni görseller front.jpg, diagonal.jpg ve rear.jpg.
+Görseller için https://gemini.google.com/app/406bad4900a3ca6f
+Omni için https://gemini.google.com/app/2a70ac7ee653d58e
+Üç JPG aynı video istemine eklendi. İstem omni.txt dosyasında. Asıl kumaş için ana sayfada Kumaş seçeneğini aç.
+Sonuç • tur.mp4, 1280 × 720, 24 kare/sn, 10 saniye. Önceki tura göre iki profil arasındaki hareket daha sürekli. İlk ve son ön kare yakın, ancak tam eşleşmiyor. Arka görünüş yaklaşık 6. saniyede. Yan kanatlarda fitillerin yönü değişiyor, kıvrımlar beliriyor ve askı ayar parçaları uzayıp kısalıyor. Özellikle %35 ve %80 noktalarını Dokuyu büyüt ile incele. Referanslardaki yan bant örgüsünün yönü de tutarsız. Ürün doğruluğu için gerçek yan yakın çekimi gerekli.
+
+08 / Kullanıcının Gemini videosu • 08-omni/omni.mp4
+1280 × 720, 248 kare, 24 kare/sn. Kap fitilleri ve orta çiçek belirgin. 1, 2 ve 3,46. saniyelerde açı aniden değişiyor. 5,17 civarında arka görünüm geri atlıyor. Son kare çapraz, ilk kare ön. Yeni turda 0, 30, 58, ek yan profil, 97, 121, 151, 181, 210 ve 234 numaralı kareler kullanıldı (ilk kare 0). Ek profil 07-12-aci/0306090.jpeg sağ alt bölümünden. Önceki tur 05-nano-omni/tur.mp4 kaynağından seçilen ters sıralı 96 kareyi kullanıyor. Pudra-360.html tek başına çalışır.
+
+09 / Ara kare karşılaştırması • 09-karsilastirma/index.html
+08-omni/yeni kaynakları aynı sırayla 1, 11, 20, 30, 39, 49, 59, 68, 78 ve 87 numaralı karelere yerleştirildi. Kalan 86 kare son görünüşten ilkine dönüş dahil her iki yöntem için ayrı hesaplandı. 720 × 720 WebP dosyaları. Kaynaklar birebir aynı. RIFE NCNN Vulkan 4.6 ve OpenCV DIS çift yönlü yoğun optik akış kullanıldı. Her iki dizide 96 ayrı kare doğrulandı. 15, 34, 63 ve 82. karelerde askılarda veya bantta kayıp ve çift görüntü var. RIFE kapların ana hatlarını genel olarak daha iyi tutuyor. İki tur da yalnızca deneme. Pudra-RIFE-Flow.html taşınabilir sürüm.

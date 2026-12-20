@@ -1,0 +1,41 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Velia • 360° Çekim Masası</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf9f5;color:#372129;font:15px/1.55 system-ui}header,main{width:min(1180px,92%);margin:auto}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}header{padding:16px 0;border-bottom:1px solid #dacfc7;font-size:12px}b{font:44px Georgia;letter-spacing:-3px;color:#671736}main{display:grid;grid-template-columns:1.45fr 1fr;gap:5%;padding:32px 0;align-items:center}#stage{background:#eee1d8;aspect-ratio:1;max-height:78vh;width:100%;display:grid;place-items:center;border-radius:16px;overflow:hidden;position:relative;touch-action:none;cursor:grab;text-align:center}#stage:active{cursor:grabbing}video,canvas{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}button,.btn{background:#fffaf6;color:#631d38;border-radius:30px;padding:11px 17px;border:1px solid #ccb6b5;font:inherit;cursor:pointer;display:inline-block}button:hover,.btn:hover{background:#f5e4df}.dark{background:#641933;color:white;border:0}.dark:hover{background:#832548}button:disabled{opacity:.45;cursor:default}input{width:100%;accent-color:#701938}h1{font:clamp(35px,4vw,58px)/1.04 Georgia;margin:14px 0;letter-spacing:-2px}p,ol{color:#755d5d}small{letter-spacing:2px;color:#852749}li{padding:4px}ol{padding-left:22px}#status{min-height:46px;font-size:14px}#empty div{font:76px Georgia;color:#73213c;margin-bottom:22px}#empty{z-index:1}#tools{margin-top:20px}#tools .row{margin:12px 0;flex-wrap:wrap}#tools button{font-size:14px}#tip{margin:10px 0;font-size:13px}#tools input{margin:10px 0}button:focus-visible{outline:3px solid #ac8293}@media(max-width:800px){main{display:flex;flex-direction:column;gap:22px;padding-top:18px}section,article{width:100%}header{padding:7px 0}#stage{max-height:51svh}article.loaded ol,article.loaded h1,article.loaded small{display:none}}
+</style>
+<header><b>velia</b><span>360° &nbsp; / &nbsp; Yerel önizleme</span></header>
+<main><section><div id=stage><div id=empty><div>360°</div><button class=dark id=open>Ürün videosunu seç</button><p>veya dosyayı buraya sürükle</p></div><video muted playsinline preload=auto hidden></video><canvas hidden></canvas></div><div id=tip class=row><span>Video cihazında kalır.</span><span id=angle></span></div></section>
+<article><small>ÇEKİM MASASI</small><h1>Bir tur çek,<br>her açıdan incele.</h1>
+<ol><li>Sütyeni mat bir gövde mankenine sabitle. Manken ve ürün birlikte dönsün.</li><li>Telefonu sabitle. Işığı, odağı ve pozlamayı kilitle. Mümkünse 4K, 30 fps ve yatayda tam kadraj kullan.</li><li>Ürünü sabit hızla 12–15 saniyede bir tam tur döndür. Başta ve sonda aynı açıdan birer saniye fazla çek.</li></ol>
+<input type=file accept="video/*" hidden>
+<div id=tools hidden>
+<div class=row><button id=change>Video değiştir</button><button id=trim>Aralığı düzenle</button></div>
+<div id=editor><div class=row><span id=clock></span><button id=play>Videoyu oynat</button></div>
+<input id=time type=range min=0 step=0.01 value=0 aria-label="Video zamanı">
+<div class=row><button id=first>Başlangıç seç</button><button id=last>Bitiş seç</button></div><p id=range></p>
+<button id=build class=dark>360° görünümü hazırla</button></div>
+<div id=viewer hidden><input type=range min=0 max=95 value=0 id=spin aria-label="Ürünü döndür"><div class=row><button class=dark id=auto>Otomatik döndür</button><button id=reverse>Yönü değiştir</button></div></div></div>
+<p role=status id=status>En uyumlu seçenek H.264 kodlu MP4. Bu araç videodaki gerçek kareleri kullanır. Eksik açıları üretmez.</p>
+</article></main>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),c=$('canvas'),ctx=c.getContext('2d'),file=$('input'),statusEl=$('#status')
+let url,a,b,frames=[],pos=0,dir=1,timer,drag,busy=false,version=0
+function stop(){clearInterval(timer);timer=null;$('#auto').textContent='Otomatik döndür'}
+function edit(){stop();v.hidden=false;c.hidden=true;$('#editor').hidden=true;$('#viewer').hidden=true;$('#trim').hidden=true;$('#angle').textContent='';$('#tip span').textContent='Başlangıç ve bitişte aynı açıyı bul.';$('#editor').hidden=false}
+function range(){$('#range').textContent='Seçilen tur　'+a.toFixed(2)+' – '+b.toFixed(2)+' sn';$('#build').disabled=b-a<1;statusEl.textContent=b-a<1?'Bitişi başlangıçtan en az bir saniye sonraya al.':'İlk ve son kare aynı yönde olmalı. Hareketsiz beklemeleri kes.'}
+function load(f){if(!f||busy)return;version++;stop();v.pause();frames=[];if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);v.src=url;statusEl.textContent='Video açılıyor…'}
+$('#open').onclick=$('#change').onclick=()=>{file.value='';file.click()};file.onchange=()=>load(file.files[0])
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
+v.onerror=()=>{statusEl.textContent='Video açılamadı. H.264 kodlu MP4 deneyin.'}
+v.onloadeddata=()=>{if(!Number.isFinite(v.duration))return v.onerror();a=0;b=v.duration;$('#time').max=b;$('#empty').hidden=true;$('#tools').hidden=false;$('article').className='loaded';edit();range();clock()}
+function clock(){$('#time').value=v.currentTime;$('#clock').textContent=v.currentTime.toFixed(2)+' sn'}
+v.ontimeupdate=clock;$('#time').oninput=e=>{v.pause();v.currentTime=+e.target.value;clock()};$('#play').onclick=()=>v.paused?v.play():v.pause();v.onplay=()=>$('#play').textContent='Duraklat';v.onpause=()=>$('#play').textContent='Videoyu oynat'
+$('#first').onclick=()=>{v.pause();a=v.currentTime;range()};$('#last').onclick=()=>{v.pause();b=v.currentTime;range()};$('#trim').onclick=()=>{edit();range()}
+function draw(i){pos=(Math.round(i)%96+96)%96;ctx.drawImage(frames[pos],0,0);$('#spin').value=pos;$('#angle').textContent=Math.round(pos*360/96)+'°'}
+function seek(t){return new Promise((ok,fail)=>{let timeout=setTimeout(()=>{v.onseeked=null;fail()},8500);v.onseeked=()=>{clearTimeout(timeout);v.onseeked=null;ok()};v.currentTime=t})}
+$('#build').onclick=async()=>{v.pause();busy=true;$('#change').disabled=true;$('#editor').hidden=true;frames=[];let scale=Math.min(1,840/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale)
+try{for(let i=0;i<96;i++){statusEl.textContent='Kareler hazırlanıyor　'+(i+1)+' / 96';await seek(a+(b-a)*i/96);let p=document.createElement('canvas');p.width=c.width;p.height=c.height;p.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);frames.push(p)}
+v.hidden=true;c.hidden=false;$('#viewer').hidden=false;$('#trim').hidden=false;$('#tip span').textContent='Ürünü sağa veya sola sürükle.';statusEl.textContent='96 gerçek kare hazır. Tur sonunda atlama varsa aralığı düzenle.';draw(0)}
+catch{edit();statusEl.textContent='Kare okunamadı. Daha kısa bir MP4 deneyin.'}finally{busy=false;$('#change').disabled=false}}
+$('#spin').oninput=e=>{stop();draw(+e.target.value)};$('#auto').onclick=()=>{if(timer)return stop();$('#auto').textContent='Durdur';timer=setInterval(()=>draw(pos+dir),65)};$('#reverse').onclick=()=>{dir*=-1;draw(pos+dir)}
+let stage=$('#stage');stage.onpointerdown=e=>{if(c.hidden)return;stop();drag=[pos,e.clientX];stage.setPointerCapture(e.pointerId)};stage.onpointermove=e=>{if(drag)draw(drag[0]+dir*(drag[1]-e.clientX)*96/stage.clientWidth)};stage.onlostpointercapture=()=>drag=null
+</script></html>

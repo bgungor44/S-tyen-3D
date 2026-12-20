@@ -1,0 +1,11 @@
+Antigravity CLI 1.6.0 on Windows — generate_image returns INTERNAL HTTP 500
+
+Reproduced on 2026-12-18 at 17:58:32 UTC with a JPEG in interactive mode and at 18:00:27 UTC with no image input in a fresh --no-server session. The updater reports the latest version. Text requests work and agy usage shows remaining weekly quota. Image generation in Gemini web worked earlier on the same computer.
+
+Minimal reproduction
+Invoke image-generator once with explicit square 1:1 aspect ratio, no ImagePaths and prompt "One blue cube on a white background."
+
+Expected one image. No output image was created.
+generate_image.go:173 — error generating image: transport error (Internal, HTTP 500): Internal error encountered.: INTERNAL (code 500): Internal error encountered.
+
+Please check the image generation backend for this request and advise whether there is a supported workaround in agy.

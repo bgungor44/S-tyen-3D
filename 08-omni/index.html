@@ -1,0 +1,39 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pudra · 360°</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui;color:#402931;background:#fffdfb}main{max-width:740px;margin:auto;padding:18px}header,footer,nav,aside{display:flex;align-items:center;justify-content:space-between;gap:6px}header{margin-bottom:16px}b{font:29px Georgia}button,a{cursor:pointer;font:inherit;color:inherit}button{border:none;background:transparent;border-radius:100px;padding:8px 14px}button:hover{background:#faeeeb}button[aria-pressed=true],#play{background:#482c35;color:white}section{margin:auto;position:relative;width:min(100%,72vh);aspect-ratio:1;overflow:hidden;border-radius:18px;background:#fafafa;isolation:isolate}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none}canvas:active{cursor:grabbing}nav,aside{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:32px;background:#fffdfbf2;box-shadow:0 1px 14px #44282d12;font-size:13px;padding:4px}nav{bottom:1.2%}aside{top:1.2%}output{font-variant-numeric:tabular-nums;text-align:center;min-width:54px}#zoom{border-left:1px solid #ead8d5;border-radius:0 30px 30px 0}input{width:clamp(55px,17vw,126px);accent-color:#925c63;cursor:pointer}p{color:#795860;margin:14px 0}footer{font-size:13px;flex-wrap:wrap}body.embed main{padding:0;max-width:none}body.embed section{width:100%}body.embed header,body.embed footer,body.embed p{display:none}
+@media(max-width:500px),(max-height:490px){nav,aside{font-size:12px;gap:2px;padding:3px}button{padding:6px 9px}main{padding:10px}output{min-width:45px}}
+</style>
+<main><header><b>Pudra · 360°</b><a href="../index.html">Ürün sayfası</a></header>
+<section><canvas width="720" height="720" tabindex="0" aria-label="Pudra sütyen. Yatay sürükleyerek veya yön tuşlarıyla döndür."></canvas>
+<aside><button id="new" aria-pressed="true">Yeni tur</button><button id="old" aria-pressed="false">Önceki tur</button><button id="zoom" aria-pressed="false">＋ Büyüt</button></aside>
+<nav><button id="prev" aria-label="Önceki kare">←</button><output>1 / 10</output><input aria-label="Dönüş konumu" type="range" min="0" max="9" value="0"><button id="next" aria-label="Sonraki kare">→</button><button id="play">Oynat</button></nav></section>
+<p id="note"></p><footer><a href="omni.mp4">Omni çıktısı</a><a href="../index.html#kumas">Gerçek kumaş</a><a href="../05-nano-omni/tur.mp4">Önceki video</a></footer></main>
+<script>
+const $=s=>document.querySelector(s),cv=$('canvas'),ctx=cv.getContext('2d'),slider=$('input'),embed=window!==parent;
+if(embed)document.body.className='embed';
+const sets=[[1,2,3,'yan',4,5,6,7,8,9].map(n=>'yeni/'+(n==='yan'?n:'v'+n)+'.webp'),Array.from({length:96},(_,i)=>'akici/v'+(96-i)+'.webp')];
+let cache=new Map(),m=0,i=0,large=false,timer,drag,cy=.71;
+function img(src){if(!cache.has(src)){let a=new Image();cache.set(src,a);a.onload=()=>{if(src===sets[m][i])draw()};a.onerror=()=>$('#note').textContent='Kare yüklenemedi. Görsel klasörlerini kontrol et.';a.src=src}return cache.get(src)}
+function draw(){
+const a=img(sets[m][i]);if(!a.naturalWidth)return;
+const size=large?414:720,sy=Math.max(0,Math.min(720-size,720*cy-size/2));
+ctx.drawImage(a,(720-size)/2,sy,size,size,0,0,720,720)
+}
+function show(k){let n=sets[m].length;i=((k%n)+n)%n;slider.max=n-1;slider.value=i;$('output').textContent=(i+1)+' / '+n;draw()}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Oynat'}
+function pick(mode){stop();let fraction=i/sets[m].length;m=mode;$('#new').setAttribute('aria-pressed',!m);$('#old').setAttribute('aria-pressed',!!m);show(Math.round(fraction*sets[m].length));sets[m].forEach(img);
+let msg=m?'Önceki Omni videosundan 96 kare. Dönüş daha akıcı, yan bant dokusu değişiyor.':'Yeni Omni videosundan 9 açı ve Nano Banana’dan 1 yan profil. Yatay sürükleyerek döndür.';
+$('#note').textContent=msg;if(embed)parent.postMessage({tourNote:msg},'*')}
+$('#new').onclick=()=>pick(0);$('#old').onclick=()=>pick(1);
+$('#zoom').onclick=()=>{large=!large;cy=.71;cv.style.touchAction=large?'none':'pan-y';$('#zoom').setAttribute('aria-pressed',large);$('#zoom').textContent=large?'− Küçült':'＋ Büyüt';draw()};
+function go(k){stop();show(k)}
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);slider.oninput=()=>go(+slider.value);
+$('#play').onclick=()=>{if(timer)return stop();timer=setInterval(()=>show(i+1),m?75:520);$('#play').textContent='Durdur'}
+cv.onpointerdown=e=>{if(!e.isPrimary)return;stop();drag=[e.clientX,e.clientY,i,cy];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag||!e.isPrimary)return;let w=cv.clientWidth;cy=large?Math.min(.7125,Math.max(.2875,drag[3]-(e.clientY-drag[1])*.6/w)):.5;show(drag[2]+Math.round((e.clientX-drag[0])*sets[m].length/w))};
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>drag=null;
+document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(i+(e.key==='ArrowLeft'?-1:1))}if(e.key==='Home')go(0)};
+document.onvisibilitychange=()=>{if(document.hidden)stop()};window.onmessage=e=>{if(e.source!==parent)return;if(e.data==='stop')stop();if(e.data==='ArrowLeft'||e.data==='ArrowRight')go(i+(e.data==='ArrowRight'?1:-1))};
+pick(0)
+</script></html>

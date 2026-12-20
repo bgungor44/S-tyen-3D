@@ -1,0 +1,74 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pudra · 360° karşılaştırma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffcf9;color:#402931;font:15px system-ui}main{width:min(1130px,96%,135vh);margin:3vh auto}header,.bar,section,footer,nav{display:flex;align-items:center;gap:10px}header,.bar{justify-content:space-between}h1,h2{font:normal clamp(23px,3vw,39px) Georgia;margin:0}h2{font-size:clamp(17px,2vw,25px)}header{margin:0 0 2vh}button{background:white;font:inherit;color:inherit;border:1px solid #e1d2cd;border-radius:32px;padding:10px 16px;cursor:pointer}button:hover,button[aria-pressed=true],#play{background:#592f3c;color:white}article{flex:1;min-width:0;background:white;border:1px solid #ebdfda;border-radius:18px;overflow:hidden}article+article .bar{background:#f7e7e3}.bar{padding:14px 18px}small,p{color:#795b60}canvas{width:100%;display:block;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}footer,nav{justify-content:center;margin-top:14px}input{flex:1;min-width:35px;accent-color:#72394a}output,small{font-variant-numeric:tabular-nums}output{width:45px}p{text-align:center;font-size:13px}nav{flex-wrap:wrap}#play{min-width:95px}
+@media(max-width:680px){main{margin-top:22px}.bar{align-items:start;flex-direction:column;gap:4px;padding:10px}section,footer,nav{gap:5px}button{padding:9px;font-size:13px}#play{min-width:76px}small{font-size:11px}h2{font-size:16px}header{flex-wrap:wrap}p{padding:0 12px}}
+</style><main><header><h1>Pudra · 360° karşılaştırma</h1><button id="zoom" aria-pressed="false">Dokuya yaklaş</button></header>
+<section><article><div class="bar"><h2>Önceki tur</h2><small></small></div><canvas width="720" height="720" aria-label="Önceki tur"></canvas></article>
+<article><div class="bar"><h2>Geliştirilmiş tur</h2><small></small></div><canvas width="720" height="720" aria-label="Geliştirilmiş tur"></canvas></article></section>
+<footer><button id="play">▶ Oynat</button><button id="prev" aria-label="Önceki kare">←</button><input type="range" min="0" max="239" value="0" aria-label="Geliştirilmiş tur karesi"><button id="next" aria-label="Sonraki kare">→</button><output></output></footer>
+<nav><button>Ön</button><button>1. yan</button><button>Arka</button><button>2. yan</button><button id="slow" aria-pressed="false">½ hız</button><button id="glide" aria-pressed="true">Atalet</button></nav>
+<p>İki ürünü birlikte döndürmek için birini sürükle. Oklarla sağdaki turu kare kare inceleyebilirsin.</p>
+<p><a style="color:#67263e;font-weight:600" href="../11-doku/index.html">240 kare · Form ve doku karşılaştırması ↗</a></p></main><script src="phase.js"></script><script>
+const $=s=>document.querySelector(s),cs=[...document.querySelectorAll('canvas')],labels=document.querySelectorAll('small'),range=$('input'),cache=new Map()
+const url=(a,i)=>a?'kare/'+String(i).padStart(3,'0')+'.webp':'../08-omni/akici/v'+(96-i)+'.webp'
+function load(a,i){
+ let key=a*300+i
+ if(!cache.has(key)){
+ let img=new Image();img.src=url(a,i);cache.set(key,img.decode().then(()=>img))
+ if(cache.size>52)cache.delete(cache.keys().next().value)
+ }
+ return cache.get(key)
+}
+let pos=0,vel=0,auto=false,drag=null,last=0,stamp=0,index=0,job=false,done='',wanted
+const on=id=>$(id).getAttribute('aria-pressed')==='true'
+function show(p){
+ pos=(p%1+1)%1
+ let j=phases.findIndex(t=>t>=pos);if(j<0)j=240
+ index=(j&&pos-phases[j-1]<(phases[j]??1)-pos?j-1:j)%240
+ range.value=index
+ wanted=[Math.round(pos*96)%96,index,on('#zoom')]
+ if(!job)draw()
+}
+async function draw(){
+ if(done===wanted.join())return
+ job=true
+ let [a,b,z]=wanted
+ try{
+ let pair=await Promise.all([load(0,a),load(1,b)])
+ pair.forEach((im,i)=>{
+ let ctx=cs[i].getContext('2d'),w=im.naturalWidth
+ if(z)ctx.drawImage(im,w*.25,w*.39,w*.5,w*.5,0,0,720,720)
+ else ctx.drawImage(im,0,0,720,720)
+ labels[i].textContent=(i?b+1:a+1)+' / '+(i?240:96)+' kare'
+ })
+ $('output').textContent=Math.round(phases[b]*360)%360+'°'
+ done=[a,b,z].join()
+ let dir=vel<0?-1:1
+ for(let k=1;k<=5;k++)load(1,(b+240+k*dir)%240)
+ load(0,(a+96+dir)%96)
+ job=false;draw()
+ }catch(e){$('p').textContent='Kare yüklenemedi. Sayfayı klasörüyle birlikte aç.';job=false;stop()}
+}
+function stop(){auto=false;vel=0;$('#play').textContent='▶ Oynat'}
+function step(n){stop();show(phases[(index+n+240)%240])}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+range.oninput=()=>{stop();show(phases[+range.value])}
+document.querySelectorAll('nav button:not([id])').forEach((el,i)=>el.onclick=()=>{stop();show(i/4)})
+for(let el of document.querySelectorAll('[aria-pressed]'))el.onclick=()=>{el.setAttribute('aria-pressed',!on('#'+el.id));if(!on('#glide'))vel=0;show(pos)}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('#glide').click()
+$('#play').onclick=()=>{if(auto)return stop();vel=0;auto=true;$('#play').textContent='Ⅱ Duraklat'}
+document.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}
+for(let c of cs){
+ c.onpointerdown=e=>{if(!e.isPrimary)return;stop();c.setPointerCapture(e.pointerId);drag=e.clientX;stamp=performance.now()}
+ c.onpointermove=e=>{if(drag===null||!c.hasPointerCapture(e.pointerId))return
+ let now=performance.now(),dx=(e.clientX-drag)/Math.max(380,c.clientWidth*1.35)
+ vel=.55*vel+.45*dx/Math.max(8,now-stamp);stamp=now;drag=e.clientX;show(pos+dx)}
+ c.onlostpointercapture=e=>{drag=null;vel=on('#glide')&&performance.now()-stamp<85?Math.max(-.00052,Math.min(.00052,vel)):0}
+ c.onpointercancel=()=>{vel=0;drag=null}
+}
+function tick(t){let dt=Math.min(65,t-last);last=t
+ if(auto)show(pos+dt/(on('#slow')?24000:12000))
+ else if(drag===null&&Math.abs(vel)>.000005){show(pos+vel*dt);vel*=Math.exp(-dt/175)}
+ requestAnimationFrame(tick)}
+show(0);requestAnimationFrame(tick)
+</script></html>

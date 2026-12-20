@@ -1,0 +1,9 @@
+﻿Pudra • İki 3B model
+
+Arşivi açıp index.html dosyasına çift tıklayın. Her iki model sayfaya gömülüdür. İnternet veya bir Colab oturumu gerekmez. WebGL 2 destekleyen bir tarayıcı kullanın.
+
+Ekrandaki modellerden birini sürükleyince ikisi de aynı kamerayla döner. Yakınlaşmak için tekerleği, iki parmağınızı veya + ve − düğmelerini kullanın. Sağ tuşla kadrajı taşıyabilirsiniz. Yan bant, Askı, Kumaş ve Nakış düğmeleri iki modelde de aynı noktaya yaklaşır. Sıfırla ön görünüme döner. Dar ekranlarda ilk model üstte, yeni model altta görünür.
+
+Pudra-II.glb web için yeni 3B varlıktır. Pudra-II.blend düzenlenebilir Blender 4.5 dosyasıdır. Görsel malzemeler paketlenmiştir. İki model de katalog amaçlıdır. Üretim kalıbı veya gerçek ölçülerin birebir taraması değildir.
+
+Yeni modelin kaplarındaki fitiller ve astar önceden oluşturulmuş ön ve arka stüdyo referanslarından UV eşlemeyle alınmıştır. Bant ve askıların mikro dokusu fiziksel ürünün yakın çekiminden örneklenmiştir. Metal aksam, kanatlar, kap profili ve kapalı bölgeler referanslara göre yorumlanmıştır.
