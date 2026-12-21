@@ -1,3 +1,7 @@
+# Kırmızı · 180 karelik mankensiz deneme
+
+[360° ve gerçek çekim](20-tur/index.html) · [Video](20-tur/Tur.mp4) · [Yöntem ve sınırlamalar](20-tur/README.md)
+
 # Kırmızı · Gerçek çekimden ayrılan detaylar
 
 [Karşılaştırma](18-dekupe/index.html) · [8 saniyelik tur](18-dekupe/Detay.mp4) · [Askı ve halka](18-dekupe/Aski.mp4)
@@ -52,3 +56,4 @@ python 15-studyo/export.py
 ```
 
 Betik mevcut WebP karelerini korur ve eksik olanları ilgili MP4 içinden çıkarır. Kareler videonun kare biçimli merkezinden alınır. Yeni ara görüntü üretilmez. Açılar yaklaşık görsel işaretler üzerinden belirlenir. Kameranın yüksekliği sabittir.
+
