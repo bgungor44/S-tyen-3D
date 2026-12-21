@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;color:#422932;background:#faf7f4;font:15px/1.5 "Segoe UI",sans-serif}
+header,main,footer{width:min(1140px,94%);margin:auto}
+header,footer,.bar,.head,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:20px 0}header{border-bottom:1px solid #e8deda}
+a{color:inherit;text-underline-offset:4px}
+small{font-size:11px;letter-spacing:2px;font-weight:600;color:#865462}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);align-items:center;margin-top:24px;gap:5%}
+section{position:relative;aspect-ratio:1;width:100%;border-radius:22px;overflow:hidden;background:#eee7e1}
+#stage{height:100%;touch-action:none;overflow:hidden;cursor:grab}
+#stage:active{cursor:grabbing}
+#photo{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.head,.bar{position:absolute;left:4%;right:4%;pointer-events:none}
+.head{top:3%}.head>*{pointer-events:auto}
+.head span,button,.bar{background:#fffffff2;border-radius:50px;border:none;color:inherit;padding:9px 15px;font:500 14px "Segoe UI",sans-serif}
+button,input{cursor:pointer}
+.bar{bottom:3%;max-width:385px;margin:auto;padding:5px 6px 5px 16px;pointer-events:auto;box-shadow:0 3px 20px #29111922}
+output{min-width:33px;font-variant-numeric:tabular-nums}
+input{accent-color:#8a4958;min-width:0;flex:1;cursor:ew-resize}
+#play,button:hover{background:#512c39;color:white}#play{min-width:78px}
+h1{font:normal clamp(38px,5vw,66px)/1.06 Georgia;margin:14px 0;letter-spacing:-1.5px}
+p,footer{color:#775f65;font-size:14px}
+nav{margin:22px 0;gap:6px}
+nav button{flex:1;min-width:0;padding:3px 3px 7px;font-size:12px;border-radius:11px;border:1px solid transparent}
+nav button[aria-pressed=true]{border-color:#88475a}
+nav img{display:block;width:100%;border-radius:8px;margin-bottom:5px}
+.embed main,.embed section{display:block;width:100%;height:100%;margin:0;border-radius:0}
+.embed body,.embed{height:100%}
+.embed header,.embed aside,.embed footer{display:none}
+@media(max-width:760px){
+ main{display:block;margin-top:12px}aside{margin:22px 6px}header,footer{padding:13px 0;font-size:13px}
+ .head span,.head button,.bar,.bar button{font-size:12px}.head span,.head button,.bar button{padding:7px 12px}
+}
+body:not(.embed) main{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);max-width:1010px}
+body:not(.embed) section{aspect-ratio:3/4;max-height:80vh;width:min(100%,60vh);max-width:100%;margin:auto}
+section{background:#ebe8e6}
+@media(max-width:760px){body:not(.embed) section{width:100%;max-height:none}}
+

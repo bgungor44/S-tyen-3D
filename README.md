@@ -1,3 +1,13 @@
+# Kırmızı · Gerçek çekim
+
+[240 karelik turu aç](16-gercek/index.html) · [Pudra ürün sayfası](index.html)
+
+Klasör yapısını koruyarak 16-gercek/index.html dosyasını açın. Sürükleme, ok tuşları, otomatik oynatma ve yakınlaştırma desteklenir. Bu görünüm tek eksenli bir fotoğraf dizisidir. Çekimdeki manken ve etiket korunur.
+
+Kaynak video 2160 × 3840, yaklaşık 120 fps. Dönüş hızı değiştiği için kareler optik akışla ölçülen harekete göre seçildi. Açı değerleri yaklaşık. Bazı kenarlar kaynak videoda kadrajın dışında. Alt köşelerdeki el ve masa görüntüsünü azaltmak için arka plana renk maskesi uygulandı. Ses ve ham video dahil edilmedi.
+
+Aynı çekimden yeniden üretmek için Python, NumPy ve OpenCV ile 16-gercek dizininde `python export.py IMG_2453.MOV` çalıştırın. speed.npy bu çekime özel hareket ölçümlerini içerir.
+
 # Pudra · Ürün stüdyosu
 
 [360° görünümü aç](15-studyo/index.html) · [Ürün sayfası](index.html) · [Geometri karşılaştırması](14-karsilastirma/index.html)
