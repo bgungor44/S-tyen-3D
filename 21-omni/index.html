@@ -1,0 +1,37 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fitilli sütyen · Kırmızı</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4f1;color:#342427;font:14px system-ui}main{max-width:820px;margin:auto;padding:3vh 14px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font:normal clamp(24px,5vw,35px) Georgia;margin:0}header{padding:0 4px 18px}header small{font-size:13px}i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#b60923;margin-right:7px;vertical-align:-1px}
+article{background:#f9f9f8;border-radius:22px;overflow:hidden;position:relative}#stage{width:min(100%,66svh);aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;user-select:none;overflow:hidden;outline-offset:-2px}#stage:active{cursor:grabbing}img{width:100%;height:100%;pointer-events:none;object-fit:contain}#stage.zoom{cursor:move;touch-action:none}#stage.zoom img{transform:scale(1.8)}button{background:transparent;border:0;color:inherit;cursor:pointer;font:inherit;padding:12px;border-radius:30px}#mag,output{position:absolute;top:10px;background:#f6f4f1df;font-size:13px;border-radius:30px;padding:11px 13px}#mag{right:10px}output{left:10px;pointer-events:none}nav{margin:auto;padding:6px 12px 18px;justify-content:center}nav button{padding:10px 16px;background:#f6f4f1}button[aria-pressed=true]{background:#621728;color:white}#hint{text-align:center;color:#776568;font-size:13px;margin:2px 0 10px}footer{padding:18px 4px;font-size:12px;color:#746264}a{color:#68172a}details{padding:0 4px;font-size:13px;color:#655759}summary{cursor:pointer}details p{line-height:1.6}details img{height:auto;max-width:480px;display:block;margin:auto}
+</style><main><header><h1>Fitilli sütyen</h1><small><i></i>Kırmızı</small></header>
+<article><div id="stage" tabindex="0" role="slider" aria-label="Ürünü döndür" aria-valuemin="0" aria-valuemax="359"><img alt="Kırmızı fitilli sütyen" draggable="false" src="spin/000.webp"></div><output>360°</output><button id="mag" aria-label="Yakınlaştır">＋</button>
+<p id="hint">↔ &nbsp; Döndürmek için sürükle</p><nav><button>Ön</button><button>Yan</button><button>Arka</button><button>Diğer yan</button></nav></article>
+<footer><span>Yapay zekâ ile oluşturulan önizleme</span><a href="../20-tur/index.html">Önceki tur ↗</a></footer>
+<details><summary>Referans görselleri</summary><p>Gerçek ürün çekiminden Nano Banana 3 ile oluşturulan dört açı. Omni dönüşünde kumaş, askılar ve iç yüzeyler değişebilir.</p><img src="Nano.webp" alt="Dört ürün açısı"></details></main>
+<script src="angles.js"></script><script>
+const $=q=>document.querySelector(q),stage=$('#stage'),img=$('#stage img'),buttons=[...document.querySelectorAll('nav button')],norm=i=>(i%total+total)%total,cache=new Map()
+function closest(f){f=(f%1+1)%1;let k=0,best=1;positions.forEach((p,j)=>{let d=Math.abs(p-f);d=Math.min(d,1-d);if(d<best){k=j;best=d}});return k}
+let pos=0,shown=0,zoom=false,drag,x=50,y=50
+function paint(){
+ let best=0,gap=Infinity
+ for(let [k,a] of cache)if(a.naturalWidth){let d=Math.min(norm(k-pos),norm(pos-k));if(d<gap){gap=d;best=k}}
+ if(shown!==best){img.src=cache.get(best).src;shown=best}
+ stage.setAttribute('aria-valuenow',Math.round(positions[shown]*360)%360)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',shown===angles[i]))
+}
+function get(i){i=norm(i);if(cache.has(i))return;let a=new Image;cache.set(i,a);a.onload=paint;a.onerror=()=>cache.delete(i);a.src='spin/'+String(i).padStart(3,'0')+'.webp'}
+function rotate(i){pos=norm(Math.round(i));get(pos);paint();for(let d=1;d<=4;d++){get(pos+d);get(pos-d)}}
+function pan(a,b){x=Math.min(100,Math.max(0,a));y=Math.min(100,Math.max(0,b));img.style.transformOrigin=x+'% '+y+'%'}
+function toggle(){zoom=!zoom;pan(50,57);stage.classList.toggle('zoom',zoom);$('#mag').textContent=zoom?'−':'＋';$('#mag').ariaLabel=zoom?'Uzaklaştır':'Yakınlaştır';$('#hint').textContent=zoom?'Ayrıntıları incelemek için kaydır':'↔  Döndürmek için sürükle'}
+$('#mag').onclick=toggle;stage.ondblclick=toggle
+buttons.forEach((b,i)=>b.onclick=()=>rotate(angles[i]))
+stage.onpointerdown=e=>{if(!e.isPrimary)return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,pos,x,y]}
+stage.onpointermove=e=>{if(!drag||!e.isPrimary)return;let dx=(e.clientX-drag[0])/stage.clientWidth,dy=(e.clientY-drag[1])/stage.clientWidth
+ if(zoom)pan(drag[3]-125*dx,drag[4]-125*dy);else rotate(closest(positions[drag[2]]+dx*.60*direction))}
+stage.onlostpointercapture=()=>drag=null
+stage.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();rotate(pos+(e.key==='ArrowLeft'?-1:1)*direction)}}
+img.onload=paint;cache.set(0,img);rotate(0);angles.forEach(get)
+let queue=[...new Set(Array.from({length:total},(_,i)=>norm(i*17)))]
+if(queue.length<total)queue=Array.from({length:total},(_,i)=>i)
+let timer=setInterval(()=>{if(!queue.length)return clearInterval(timer);if([...cache.values()].filter(a=>!a.complete).length<6)get(queue.shift())},35)
+</script></html>
+

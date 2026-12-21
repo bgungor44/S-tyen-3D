@@ -1,3 +1,7 @@
+# Kırmızı · Nano Banana 3 ve Gemini Omni
+
+[Ürünü döndür](21-omni/index.html) · [Ham video](21-omni/Omni.mp4) · [Üretim notları](21-omni/README.md)
+
 # Kırmızı · 180 karelik mankensiz deneme
 
 [360° ve gerçek çekim](20-tur/index.html) · [Video](20-tur/Tur.mp4) · [Yöntem ve sınırlamalar](20-tur/README.md)
@@ -56,4 +60,5 @@ python 15-studyo/export.py
 ```
 
 Betik mevcut WebP karelerini korur ve eksik olanları ilgili MP4 içinden çıkarır. Kareler videonun kare biçimli merkezinden alınır. Yeni ara görüntü üretilmez. Açılar yaklaşık görsel işaretler üzerinden belirlenir. Kameranın yüksekliği sabittir.
+
 
