@@ -1,0 +1,7 @@
+const fs=require('fs'),d='../',file=d+'index.html'
+let p=fs.readFileSync(file,'utf8').replace(/<nav hidden>.*?<\/nav>/,'').replace(/\['02-denemeler\/acilar.png'.*?\],/,'null,').replace('let [src,,, ,note]=items[i];','').replace("$('#view').inert=false;","let [src,,, ,note]=items[i];$('#view').inert=false;").replace("$('nav').hidden=i!==1;",'').replace(/function step\(n\)[\s\S]*?function zoom/,'function zoom').replace(/function stop\(\).*?\n/,'').replace('function choose(i){stop();','function choose(i){').replace('e=>{stop();view','e=>{view').replace(/\$\('#count'\).*?;\$\('#zoom'\)/,"$('#zoom')").replace("$('#tour').focus()","e.preventDefault();$('#tour').contentWindow.postMessage(e.key,'*')")
+fs.writeFileSync(file,p)
+let s=fs.readFileSync(d+'08-omni/index.html','utf8').replace("if(e.source===parent&&e.data==='stop')stop()", "if(e.source!==parent)return;if(e.data==='stop')stop();if(e.data==='ArrowLeft'||e.data==='ArrowRight')go(i+(e.data==='ArrowRight'?1:-1))")
+fs.writeFileSync(d+'08-omni/index.html',s)
+let data={};for(let dir of ['akici','yeni'])for(let n of fs.readdirSync(d+'08-omni/'+dir))data[dir+'/'+n]='data:image/webp;base64,'+fs.readFileSync(d+'08-omni/'+dir+'/'+n).toString('base64')
+fs.writeFileSync(d+'Pudra-360.html',s.replace('<script>','<script>const files='+JSON.stringify(data)+';').replace('a.src=src','a.src=files[src]').replace(/<footer>.*?<\/footer>/,'').replace('<a href="../index.html">Ürün sayfası</a>','<span>360° · 85</span>'))

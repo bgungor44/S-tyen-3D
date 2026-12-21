@@ -1,0 +1,32 @@
+from pathlib import Path
+p=Path('model13.py')
+s=Path('third13.py').read_text('utf8')
+s=s.replace('V((0,116.5,44.58))','V((0,116.5,43.36))').replace('45.46-.35','44.57-.35')
+s=s.replace("for i in range(11):","""# Stitched button base joins the centre embroidery to the bridge.
+o.grid(lambda u,v:V((1.3*cos(tau*u),116.5+1.3*sin(tau*u),42.41+1.99*v)),28,3,trim)
+for i in range(11):""")
+s=s.replace('(.45+5.23*t)','(.45+5.23*t)').replace('.6*sin(pi*t)+.24*cos(2*pi*v)', '.72*sin(pi*t)+.24*cos(2*pi*v)+.52*t')
+s=s.replace('t=.831;p=strap(t)','t=.844;p=strap(t)').replace('j=.826+.17*t','j=.84+.16*t')
+s=s.replace('for tt in [.005,.97]:','''for tv in [.14,.16,.94]:
+  o.line(lambda v:fold(tv,v)+V((0,.086*cos(v*28),.25)),40,.103,shadow,4)
+ for tt in [.005,.97]:''')
+s=s.replace('end+h*2.02','end+h*2.02')
+s=s.replace('def binding(o,fn,n,r):','def binding(o,fn,n,r):')
+s=s.replace('for cut in [0,.021,.915]:','''for cut in [.038,.921]:
+  for j in range(24):
+   o.line(lambda t:band(cut,(j+.74*t)/24)+outward(cut)*.18,2,.104,thread,4)
+ for cut in [0,.021,.915]:''')
+s=s.replace('.135+.65*sin','.135+.72*sin')
+s=s.replace('o.line(lambda u:web(u,.948)', '''o.line(lambda u:web(u,.89)+V((0,.29*sin(u*59),.16)),85,.11,thread,4)
+ o.line(lambda u:web(u,.948)'''.lstrip()).replace('\n o.line(lambda u:web(u,.948)','\no.line(lambda u:web(u,.948)')
+s=s.replace("x-=u**3*(p.z-12)*.56","x-=u**3*(p.z-12)*.51")
+s=s.replace('V((0,0,.47)),15,.135','V((0,0,.47)),15,.135')
+p.write_text(s,'utf8')
+p=Path('view13.js')
+s=p.read_text('utf-8-sig').replace('light(-3,4,4,1.25)','light(-3,4,4,1.04);light(.2,-4,2,.54)').replace('0xf5e8e8,2.03','0xfff7f4,2.08')
+s=s.replace("let ctrl=new","let ctrl=new")
+s=s.replace('function stop(){motion=null;', 'function stop(){motion=null;')
+p.write_text(s,'utf8')
+p=Path('layout13.html')
+s=p.read_text('utf-8-sig').replace('01 / Orijinal','01 / İlk sürüm').replace('02 / Yeni kalıp ve doku','02 / Form ve doku').replace('İkisini birlikte döndürmek için sürükle · Tekerlekle yakınlaş · Sağ tuşla kaydır','Döndürmek için sürükle · Tekerlekle veya iki parmakla yakınlaş')
+p.write_text(s,'utf8')

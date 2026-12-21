@@ -1,0 +1,13 @@
+const {chromium}=require('playwright-core');(async()=>{
+let b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:1360,height:850},hasTouch:true})
+p.on('pageerror',console.error);p.setDefaultTimeout(4000)
+await p.goto(require('url').pathToFileURL(require('path').resolve('../outputs/velia-360.html')).href)
+await p.waitForTimeout(900)
+await p.screenshot({path:'../outputs/velia-360.jpg',quality:94})
+await p.click('#spin');await p.waitForTimeout(900);await p.click('#spin');console.log(await p.innerText('#label'))
+await p.click('#plus');await p.click('#plus');await p.click('#closeup');await p.click('#closeup');await p.click('.colors button:nth-child(2)')
+await p.setViewportSize({width:390,height:844});await p.waitForTimeout(700)
+let c=await p.context().newCDPSession(p);let touch=(type,x)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:240}]:[]})
+await touch('touchStart',330);for(let x=310;x>65;x-=40)await touch('touchMove',x);await touch('touchEnd')
+console.log(await p.innerText('#label'));await p.screenshot({path:'rotmob.jpg'})
+await p.click('.sizes button:nth-child(2)');await p.click('#add');console.log(await p.innerText('dialog'));await b.close()})().catch(e=>{console.log(e);process.exit(1)})

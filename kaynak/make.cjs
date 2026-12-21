@@ -1,0 +1,21 @@
+const fs=require('fs')
+let s=fs.readFileSync('base.js','utf8').replace(/let sun=[\s\S]*?function mesh/,fs.readFileSync('fabric.txt','utf8')+'\nfunction mesh')
+.replace('p.setXYZ',`let uv=g.attributes.uv,u=i/n,v=1-j/k
+if(m===cloth)uv.setXY(j*(n+1)+i,u*5.1, v*(cupHeight(u)+.35))
+if(m===elastic)uv.setXY(j*(n+1)+i,u*10.2,v*.37)
+if(m===strapMat)uv.setXY(j*(n+1)+i,u*.135,v*5)
+p.setXYZ`)
+.replace('function panel',`function cupHeight(u){return u<.25?.32+1.19*pow(u*4,1.09):.33+.18*sin((u-.25)*PI/.75)+1.18*Math.exp(-11*(u-.25))}
+function panel`)
+.replace('panel(band,trim,180,5)',`panel(band,elastic,240,12)
+for(let v of [.105,.89])stitch(u=>{let a=band(u,v);a.x*=1.002;a.z*=1.003;return a},280)
+for(let side of [-1,1])line(t=>V(side*t*.067,-1.212+t*.117,1.198),.012,gold)`)
+.replace('panel(cup);',`panel(cup,cloth,200,70);
+for(let v of [.90,.94])stitch(u=>{let a=cup(u,v);a.z+=.005*cos(PI*u);a.x+=s*.005*sin(PI*u);return a},164)
+line(t=>cup(.49,t),.013)
+`)
+.replace(')),trim,6,100',')),strapMat,6,100')
+.replace('for(let t of [.12',`for(let d of [-1,1])line(u=>strap(.12+u*.036).add(V(d*.077,0,.014)),.013,gold)
+for(let t of [.12`)
+.replace('if(w)draw()',`elastic.color.copy(trim.color);strapMat.color.copy(trim.color);thread.color.copy(cloth.color).lerp(new T.Color(0xffdfda),.19);cloth.sheenColor.copy(cloth.color).lerp(new T.Color(0xffdfda),.38);if(w)draw()`)
+fs.writeFileSync('skill.js',s)

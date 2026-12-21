@@ -1,0 +1,13 @@
+Pudra • 3B karşılaştırma
+Arşivi çıkarın ve index.html dosyasını Chrome veya Edge ile açın. Sayfa çevrimdışı çalışır ve modelleri içerir. Modellerden birini sürükleyin. Sağ tuşla kadrajı taşıyabilir, tekerlekle yakınlaşabilirsiniz. İki giriş menüsünde de Çapraz seçilirse aynı stüdyo referansıyla çalışan iki yöntem karşılaştırılır. Yalın form tüm kaplamaları kaldırır. Kumaş dene, yeni modellere yaklaşık bir fitil kaplaması uygular. İkinci kez basınca ilk görünüme dönülür.
+
+Pudra-II.glb mevcut tasarımın değişmeyen kopyasıdır. Hy_diagonal ve Hy_front, Hunyuan3D-2 ile ayrı ayrı üretildi. Bunlar renksizdir, sayfa pudra rengi uygular. Web için her biri 150 bin üçgene sadeleştirildi. Trellis_multi üç bakıştan, Trellis_diagonal yalnızca çapraz bakıştan üretildi. TRELLIS rengi köşelere kaydeder. Ham GLB dosyaları kendi ölçek ve eksenlerindedir. Sayfada dönüş ve genişlik eşleştirilmiştir. Fiziksel ölçü çıkarılamaz.
+
+Girdi olarak önceden üretilen mankensiz ön, çapraz ve arka stüdyo görselleri kullanıldı. Sayfanın altındaki orijinal manken fotoğrafları görsel kontrol içindir. Kapalı veya görünmeyen bölgeler tahmin edildi. Üretim kalıbı olarak kullanılmamalıdır.
+
+Colab T4, kurulum hariç ölçülen işlem süresi ve en yüksek PyTorch bellek tahsisi
+Hunyuan3D-2   491 sn toplam, 5,98 GB • 38 adım, çözünürlük 384
+TRELLIS üç açı   83 sn, 6,45 GB • 24 + 24 adım
+TRELLIS tek açı   66 sn, 6,46 GB • 24 + 24 adım
+https://github.com/Tencent-Hunyuan/Hunyuan3D-2
+https://github.com/microsoft/TRELLIS

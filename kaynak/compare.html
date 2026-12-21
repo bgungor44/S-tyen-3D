@@ -1,0 +1,9 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Velia | Three.js karşılaştırması</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#301a21;font:14px Arial;color:white}nav{display:flex;height:54px;align-items:center;justify-content:center;gap:8px}button{font:inherit;cursor:pointer;border-radius:22px;padding:8px 17px;color:#f8dfdf;background:transparent;border:1px solid #88676f}button.on{background:#f7e6df;color:#50172a;border-color:transparent}iframe{position:absolute;top:54px;width:100%;height:calc(100% - 54px);border:0;background:#fffdfa}iframe+iframe{visibility:hidden}span{position:absolute;left:3%;font-size:12px;letter-spacing:2px}@media(max-width:790px){span{display:none}button{font-size:12px;padding:8px 12px}}</style>
+<nav><span>VELIA &nbsp; / &nbsp; 3D TEST</span><button class=on>1 · Skill kullanmadan</button><button>2 · CloudAI skill ile</button></nav>
+<iframe title="İlk sürüm"></iframe><iframe title="CloudAI ile"></iframe>
+<script>
+let frames=document.querySelectorAll('iframe'),buttons=document.querySelectorAll('button'),active=0
+const pages=PAGES
+frames.forEach((f,i)=>{f.srcdoc=pages[i];buttons[i].onclick=()=>{if(i===active)return;let a=frames[active].contentWindow,b=f.contentWindow;if(!a.captureState||!b.restoreState)return;b.restoreState(a.captureState());frames[active].style.visibility='hidden';f.style.visibility='visible';buttons[active].className='';buttons[i].className='on';active=i}})
+</script></html>
