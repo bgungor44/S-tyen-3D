@@ -1,3 +1,13 @@
+# Kırmızı · Gerçek çekimden ayrılan detaylar
+
+[Karşılaştırma](18-dekupe/index.html) · [8 saniyelik tur](18-dekupe/Detay.mp4) · [Askı ve halka](18-dekupe/Aski.mp4)
+
+Yakın çekim çalışması. Ürünün görünen dış yüzeyi renk maskesiyle mankenden ayrıldı. Yeni kumaş, iç astar veya ara açı üretilmedi. Mankenin örttüğü ve kadraj dışında kalan kısımlar gösterilmez. İnce kenarlarda maske kayıpları olabilir. Önceki GLB bu videoda kullanılmadı.
+
+Karşılaştırma sayfası eşleştirilmiş 120 açı gösterir. MP4 dosyasında 480 ayrı kaynak karesi vardır. Kadraj arka kopçaya doğru daralır. Maskenin tamamen opak olduğu alanlarda yeniden boyutlandırma ve video sıkıştırması öncesi kaynak renkleri kodda doğrulanır.
+
+Python, NumPy ve OpenCV ile aynı çalışma dizininden select_frames.py dosyasına kaynak MOV yolunu verin, sonra video.py çalıştırın. strap.py kaynak MOV yolunu alır. prod18 ve strap18 PNG dizileri 60 fps H.264 olarak kodlanır. Kaynak MOV repoya eklenmez.
+
 # Kırmızı · Mankensiz 3B model
 
 [İnteraktif görünüm](17-kirmizi/index.html) · [Video](17-kirmizi/Kirmizi.mp4) · [GLB](17-kirmizi/Kirmizi.glb) · [Çekimi incele](16-gercek/index.html)
