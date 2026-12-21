@@ -1,3 +1,13 @@
+# Kırmızı · Mankensiz 3B model
+
+[İnteraktif görünüm](17-kirmizi/index.html) · [Video](17-kirmizi/Kirmizi.mp4) · [GLB](17-kirmizi/Kirmizi.glb) · [Çekimi incele](16-gercek/index.html)
+
+17-kirmizi/index.html dosyası indirildikten sonra WebGL destekli tarayıcıda çevrimdışı çalışır. Sürükleyerek her yönden inceleyebilir, iki parmakla veya tekerlekle yakınlaştırabilirsiniz.
+
+Bu sürümde önceki parametrik kalıp kırmızı ürünün çekimine göre yeniden düzenlendi. Dış kumaş ve askı renkleri 16-gercek turunun 030 ve 060 numaralı karelerinden UV koordinatlarıyla örneklenir. İki kap aynı kumaş alanını simetrik kullanır. İç astar, görünmeyen bölgeler ve bağlantılar yaklaşık modellenmiştir. Üretim ölçüsü veya üç boyutlu tarama değildir. Manken ve satış etiketi gösterilmez.
+
+Modeli yeniden oluşturmak için Blender Python 4.5 ile model.py dosyasını çalıştırın. Paketleme için Node.js, three ve esbuild kurulu ortamda pack.cjs dosyasını çalıştırın. Sonuçta GLB ve görüntüleyici index.html içine gömülür. Video aynı modelin 0,6° aralıklarla alınmış 600 görünümünden oluşur.
+
 # Kırmızı · Gerçek çekim
 
 [240 karelik turu aç](16-gercek/index.html) · [Pudra ürün sayfası](index.html)
