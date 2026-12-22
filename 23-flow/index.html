@@ -1,97 +1,75 @@
-<!doctype html>
-<html lang="tr">
-<meta charset="utf-8">
+<!doctype html><html lang="tr"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kırmızı · Çeyrek tur</title>
+<title>Kırmızı · Flow karşılaştırması</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0 auto;padding:4vh 3vw;max-width:1120px;background:#f6f3f0;color:#321e23;font:15px system-ui}
-header,nav,.rail{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font:normal clamp(28px,5vw,52px) Georgia;margin:12px 0 24px}
-a{color:inherit} main,aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-section{background:white;border-radius:18px;overflow:hidden;position:relative;min-width:0}
-h2{font:500 14px system-ui;margin:16px}
-figure{margin:0;aspect-ratio:1;overflow:hidden;position:relative;display:grid;place-items:center}
-img,video{display:block;width:100%;height:100%;object-fit:cover;position:absolute;pointer-events:none}
-main{touch-action:pan-y;user-select:none;cursor:ew-resize}
-#hint{padding:16px;color:#795961;text-align:center;font-size:14px}
-button,label{background:#fff;border:1px solid #ded4d1;border-radius:24px;padding:11px 16px;cursor:pointer;font:inherit;color:inherit;text-align:center}
-button.active,label.done{background:#541b28;color:white}
-.rail,nav{max-width:570px;margin:18px auto}
-input[type=range]{width:100%;accent-color:#851f34}
-output{min-width:48px;font:24px Georgia}
-aside{max-width:570px;margin:auto}
-label{position:relative;overflow:hidden}
-label:focus-within{outline:2px solid #851f34}
-label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-p{text-align:center;color:#705c60;font-size:14px;line-height:1.6}
-[hidden]{display:none}
-@media(max-width:560px){main{grid-template-columns:1fr;max-width:35svh;margin:auto;gap:6px}h2{margin:7px 12px;font-size:12px}figure{margin:-5% 0 0}body{padding:8px 12px;font-size:13px}h1{margin:5px 0 12px}.rail,nav{margin:9px auto}button,label{padding:10px 9px}p{margin:8px 0}}
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:4vh 3vw;background:#f6f4f1;color:#351b23;font:15px system-ui}
+header,nav,footer,.rail,h2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font:normal clamp(29px,4vw,48px) Georgia;margin:8px 0 18px}a{color:inherit;text-underline-offset:4px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;touch-action:pan-y;user-select:none;cursor:ew-resize}
+section{background:white;border-radius:18px;overflow:hidden;min-width:0}
+h2{font:500 15px system-ui;margin:12px 18px;height:26px}
+figure{margin:0;aspect-ratio:1;overflow:hidden;display:grid;place-items:center}
+img{width:100%;height:100%;object-fit:contain;min-height:0;pointer-events:none}
+.zoom img{transform:scale(2) translateY(-12%)}
+button{background:white;border:1px solid #ded4d1;border-radius:30px;padding:10px 16px;cursor:pointer;font:inherit;color:inherit}
+button[aria-pressed=true]{background:#61182c;color:white}
+#ref{font-size:13px;padding:5px 11px}
+.rail,nav,footer{max-width:520px;margin:16px auto}
+input{width:100%;accent-color:#851f34;height:30px}
+output{min-width:68px;font:23px Georgia}
+footer{justify-content:center;gap:24px;font-size:14px}
+p{text-align:center;color:#735860;font-size:14px;line-height:1.55}
+@media(max-width:620px){main{grid-template-columns:1fr;max-width:min(100%,36svh);margin:auto;gap:7px}h2{margin:5px 12px;font-size:14px}figure{margin:-4% 0}body{padding:8px 12px;font-size:13px}h1{margin:4px 0 10px}.rail,nav,footer{margin:8px auto}button{padding:10px 12px}p{margin:8px 0;font-size:13px}footer{font-size:13px}}
 </style>
-<header><h1>Kırmızı · Çeyrek tur</h1><a href="../22-omni-hd/index.html">22 tam tur ↗</a></header>
+<header><h1>Kırmızı · Dönüş</h1><button id="zoom" aria-pressed="false">2× büyüt</button></header>
 <main>
-<section><h2>22 &nbsp; Omni HD</h2><figure><img alt="Omni görünümü"></figure></section>
-<section><h2>23 &nbsp; Flow</h2><figure><span id="hint"></span><video muted playsinline hidden></video><video muted playsinline hidden></video></figure></section>
+<section><h2><span>22 · Omni HD</span><button id="ref">Gerçek çekim</button></h2><figure><img src="views/o0.webp" alt="Karşılaştırma"></figure></section>
+<section><h2>23 · Flow</h2><figure><img src="views/f0.webp" alt="Flow görünümü"></figure></section>
 </main>
-<div class="rail"><output></output><input type="range" min="0" max="90" value="0" aria-label="Hedef açı"><button id="zoom">1×</button></div>
-<nav><button data-a="0">Ön</button><button data-a="44">44°</button><button data-a="45">Çapraz</button><button data-a="46">46°</button><button data-a="90">Yan</button></nav>
-<aside><label>Ön → Çapraz<input type="file" accept="video/*"></label><label>Çapraz → Yan<input type="file" accept="video/*"></label></aside>
-<p>İki klibi cihazından seç ve ürünün üzerinde sürükle. Dosyalar cihazında kalır.<br>Flow açısı klip süresinden tahmin edilir. Omni 2° aralıklarla ilerler.</p>
-<script>window.kareler={}</script>
-<script src="../22-omni-hd/sd0.js"></script>
-<script src="../22-omni-hd/sd1.js"></script>
-<script src="../22-omni-hd/sd2.js"></script>
-<script src="../22-omni-hd/sd3.js"></script>
+<div class="rail"><output>0°</output><input type="range" min="0" max="90" value="0" aria-label="Önden çapraza sürükle"></div>
+<nav><button data-i="0">Ön</button><button data-i="56">Çapraz</button><button data-i="90">Son kare</button><button data-i="91">Yan fotoğraf</button></nav>
+<p>İki ürünü birlikte döndürmek için sürükle. Açılar yaklaşık.<br>Yan fotoğraf ikinci klipten, karşı yönden alınmıştır.</p>
+<footer><a href="1.mp4">1. klip ↗</a><a href="2.mp4">2. klip ↗</a><a href="../21-omni/index.html">21 tam tur ↗</a></footer>
 <script>
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const videos=all('video'), range=$('input'), stage=$('main')
-const frames=Array.from({length:46},(_,i)=>{
- const img=new Image()
- img.src='data:image/webp;base64,'+kareler[i%4][i>>2]
- return img
-})
-let angle=0,drag,large=false
-function show(a){
- angle=Math.max(0,Math.min(90,Math.round(a)))
- range.value=angle
- $('output').textContent=angle+'°'
- const src=frames[Math.round(angle/2)].src
- if($('img').src!==src)$('img').src=src
- const k=angle>45||(angle===45&&!videos[0].src)?1:0
- videos.forEach((v,i)=>{
-   v.hidden=i!==k||!Number.isFinite(v.duration)||!!v.error
-   if(!v.hidden)v.currentTime=Math.min(v.duration-.001,v.duration*(angle-i*45)/45)
- })
- $('#hint').textContent=videos[k].error?'Klip açılamadı':videos[k].src?'':k?'Çapraz → Yan klibini seç':'Ön → Çapraz klibini seç'
- all('[data-a]').forEach(b=>b.classList.toggle('active',+b.dataset.a===angle))
+const $=s=>document.querySelector(s), imgs=document.querySelectorAll('img'), range=$('input'), stage=$('main')
+let pos=0,real=false,drag,timer,revision=0
+const url=id=>'views/'+id+'.webp'
+function show(x){
+ pos=Math.max(0,Math.min(91,Math.round(x)))
+ const side=pos===91, deg=pos<=30?pos:30+(pos-30)/2
+ range.value=Math.min(90,pos)
+ $('output').textContent=side?'Yan':pos?'≈'+Math.round(deg)+'°':'0°'
+ const token=++revision
+ const pair=[(real?'r':'o')+(side?31:Math.round(deg/2)),(side?'f':'s')+pos]
+ const pictures=pair.map(id=>{const p=new Image();p.src=url(id);return p})
+ Promise.all(pictures.map(p=>p.decode())).then(()=>{
+  if(token===revision)pictures.forEach((p,i)=>imgs[i].src=p.src)
+ }).catch(()=>{if(token===revision)$('output').textContent='Tekrar dene'})
+ clearTimeout(timer)
+ timer=setTimeout(async()=>{
+ const p=new Image();p.src=url('f'+pos)
+ try{await p.decode();if(token===revision)imgs[1].src=p.src}catch{}
+ },150)
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===pos))
 }
-all('label input').forEach((el,i)=>{
- const v=videos[i]
- v.onloadedmetadata=v.onerror=()=>{
-  el.parentElement.classList.toggle('done',!v.error)
-  show(angle)
- }
- el.onchange=()=>{
-  if(!el.files.length)return
-  if(v.src)URL.revokeObjectURL(v.src)
-  v.src=URL.createObjectURL(el.files[0])
-  v.load()
-  show(i*45+(i?1:0))
- }
-})
 range.oninput=()=>show(+range.value)
-all('[data-a]').forEach(b=>b.onclick=()=>show(+b.dataset.a))
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i))
 stage.onpointerdown=e=>{
+ if(e.target.closest('button'))return
  stage.setPointerCapture(e.pointerId)
- drag=[e.clientX,angle,e.target.closest('section').offsetWidth]
+ drag=[e.clientX,Math.min(90,pos),e.target.closest('section')?.offsetWidth||stage.offsetWidth]
 }
-stage.onpointermove=e=>{if(drag)show(drag[1]+90*(e.clientX-drag[0])/drag[2])}
+stage.onpointermove=e=>{if(drag)show(Math.min(90,drag[1]+105*(e.clientX-drag[0])/drag[2]))}
 stage.onlostpointercapture=()=>drag=null
-$('#zoom').onclick=()=>{
- large=!large
- $('#zoom').textContent=large?'2×':'1×'
- all('img,video').forEach(el=>el.style.transform=large?'scale(2) translateY(-12%)':'')
+$('#zoom').onclick=e=>e.target.setAttribute('aria-pressed',stage.classList.toggle('zoom'))
+$('#ref').onclick=e=>{
+ real=!real
+ $('span').textContent=real?'Gerçek çekim':'22 · Omni HD'
+ e.target.textContent=real?'Omni HD':'Gerçek çekim'
+ show(pos)
 }
 show(0)
-</script>
-</html>
+const queue=Array.from({length:91},(_,i)=>'s'+i).concat(Array.from({length:31},(_,i)=>'o'+i))
+async function preload(){while(queue.length){const p=new Image();p.fetchPriority='low';p.src=url(queue.shift());await p.decode().catch(()=>{})}}
+for(let j=0;j<4;j++)preload()
+</script></html>

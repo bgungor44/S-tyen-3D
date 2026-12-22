@@ -1,7 +1,8 @@
-# 23 · Flow çeyrek tur denemesi
+# 23 · Flow karşılaştırması
 
-[Karşılaştırmayı aç](index.html) · [Flow projesi](https://flow.google.com/u/2/project/0e698f79-b7a9-404b-aad2-56b6c888b862)
+[index.html](index.html) internet olmadan açılır. 22 Omni HD ve Flow beraber döner. Gerçek çekim düğmesi 22 yerine mankenli referansı gösterir. Sürüklerken küçük WebP, durunca 1080p klipten alınan büyük kare gösterilir. [local.html](local.html) eski dosya seçmeli denemedir.
 
-22-omni-hd klasörü yanında kalmalı. İlk alanda önden çapraza, ikincide çaprazdan yana giden 8 saniyelik Veo 3.1 Lite videolarını seç. Dosyalar tarayıcıda yerel olarak okunur ve sayfa kapanınca seçim unutulur. Flow videoları bu sürüme dahil değil.
-
-Omni tarafı 720 px SD karelerini kullanır. Flow tarafında süre doğrusal olarak hedef açıya eşlenir. Gerçek açılar ve birleşim henüz doğrulanmadı. 44°, 45°, 46° düğmeleri geçişi incelemek içindir.
+- 1.mp4 (4e19997b) ve 2.mp4 (3dd1e1de) orijinal Flow çıktıları. Her biri 192 kare, 24 fps, 1920 × 1080.
+- İlk klibin 0–90 numaralı kareleri kullanıldı. Ekrandaki yaklaşık açılar ilk 30 karede 1°, devamında 0,5° artar. Açı ve hız ölçülmedi. Omni tarafında en yakın 2° gösterilir.
+- Birinci klipte yaklaşık 4. saniyeden itibaren çift askı ve üst üste binen görüntüler var. İkinci klip önce ön görünüme dönüyor. Bu nedenle geçişler birleştirilmedi. Yan fotoğraf ikinci klibin 191. karesi, karşı yönden ayrı örnektir.
+- Gerçek çekim videodan örneklenmiştir. Üretilen görsellerde kumaş ve askı detayları farklıdır. Fiziksel 3D tarama veya tam tur değildir.
