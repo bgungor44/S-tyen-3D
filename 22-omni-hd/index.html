@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fitilli sütyen 360° · Kırmızı HD</title>
+<meta name="claude:search" content="Kırmızı fitilli sütyen için yüksek çözünürlüklü 360 derece ürün görüntüleyici. Sürükleyerek döndürülür, bırakınca süzülür, yakınlaştırılır, kendi kendine dönebilir. Zemin rengi seçilebilir. Görüntüler yapay zekâ ile oluşturuldu.">
+<style>
+:root{--bg:#f4efec;--ink:#33191e;--soft:#735a5e;--glow:#fffdfb;--shade:60,15,22;--on:#7a1024}
+[data-zemin=gul]{--bg:#ecc9c6;--ink:#3c0d17;--soft:#6b3a42;--glow:#f9e4e1;--shade:95,20,32}
+[data-zemin=gece]{--bg:#1d1114;--ink:#f7eae8;--soft:#c3a7a9;--glow:#4a2a30;--shade:0,0,0;--on:#c11f38}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;transition:background .4s,color .4s}
+main{height:100vh;height:100svh;min-height:480px;display:flex;flex-direction:column;padding:16px 0}
+header,.bar,small{padding-inline:16px}header{width:100%;max-width:1240px;margin:0 auto}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(26px,4.5vw,40px)/1.05 Georgia,serif;margin:0}
+.zemin{display:flex;gap:2px}
+.zemin button{width:44px;height:44px;padding:9px;background:none}
+.zemin button::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:var(--c);border:1px solid #0003}
+.zemin button[aria-pressed=true]::before{outline:2px solid var(--ink);outline-offset:3px}
+#stage{flex:1;min-height:0;position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden;background:radial-gradient(ellipse 60% 58% at 50% 46%,var(--glow),transparent)}
+#stage.zoom{touch-action:none}#stage:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#hint{margin:4px 0 0;text-align:center;font-size:14px;color:var(--soft);pointer-events:none;transition:opacity .5s}
+#load{position:absolute;left:50%;bottom:0;width:140px;height:3px;margin-left:-70px;border-radius:2px;overflow:hidden;background:rgba(var(--shade),.15);transition:opacity .4s}
+#load i{display:block;height:100%;width:0;background:var(--on)}
+button{font:inherit;color:inherit;border:0;border-radius:24px;min-height:44px;padding:8px 16px;background:rgba(var(--shade),.09);cursor:pointer}
+[data-zemin=gece] .bar button{background:#ffffff1c}
+.bar button[aria-pressed=true],[data-zemin=gece] .bar button[aria-pressed=true]{background:var(--on);color:#fff}
+:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.bar{padding-top:8px;justify-content:center;gap:8px}.bar span{display:flex;gap:6px}
+small{display:block;text-align:center;font-size:13px;color:var(--soft);padding-top:10px}
+@media(max-width:480px){.bar button{padding:8px 13px}}
+</style></head><body><main>
+<header><h1>Fitilli sütyen</h1><div class="zemin" role="group" aria-label="Zemin rengi">
+<button data-z="acik" style="--c:#f4efec" aria-label="Açık zemin"></button><button data-z="gul" style="--c:#ecc9c6" aria-label="Gül zemin"></button><button data-z="gece" style="--c:#1d1114" aria-label="Koyu zemin"></button></div></header>
+<div id="stage" tabindex="0" role="slider" aria-label="Ürünü döndür" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><canvas></canvas><div id="load"><i></i></div></div><p id="hint">Döndürmek için sürükleyin</p>
+<div class="bar"><span id="views"><button>Ön</button><button>Yan</button><button>Arka</button><button>Diğer yan</button></span><span><button id="play" aria-pressed="false">Oynat</button><button id="zin" aria-pressed="false">Yakınlaştır</button></span></div>
+<small>Yapay zekâ ile oluşturulan önizleme. Ayrıntılar gerçek üründen farklı olabilir.</small>
+</main>
+<script src="veri.js"></script><script>
+{
+const N=180,STEP=360/N,$=q=>document.querySelector(q),stage=$('#stage'),cv=$('canvas'),cx=cv.getContext('2d'),root=document.documentElement
+const views=[...document.querySelectorAll('#views button')],swatches=[...document.querySelectorAll('.zemin button')]
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const sd=Array(N),hd=new Map(),hdPacks=new Set(),mod=(a,n)=>(a%n+n)%n,clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+let angle=0,speed=0,goal=null,playing=false,zoom=1,zoomTo=1,px=0,py=0,W=1,H=1,ready=0,raf=0,last=0,idle=0
+const pts=new Map();let grab=null
+
+// Kareler dört pakette; HD kareler yalnız ürün durunca, beşer beşer yüklenir
+function decode(b64){return new Promise((ok,no)=>{const im=new Image,u=URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:'image/webp'}));im.onload=()=>ok(im);im.onerror=no;im.src=u})}
+function script(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
+async function pack(k){
+ await script('sd'+k+'.js')
+ const p=window.kareler[k]
+ await Promise.all(p.map(async(b,j)=>{const i=j*4+k;sd[i]=await decode(b);ready++;$('#load i').style.width=ready/N*100+'%';wake()}))
+ window.kareler[k]=null
+}
+function sharpen(){
+ const k=Math.floor(frame()/5);if(hdPacks.has(k))return
+ hdPacks.add(k)
+ script('hd/'+String(k).padStart(2,'0')+'.js').then(()=>{window.hdler[k].forEach((b,j)=>decode(b).then(im=>{hd.set(k*5+j,im);wake()}));window.hdler[k]=null}).catch(()=>hdPacks.delete(k))
+ // Bellek sınırı: en eski HD paketi bırak
+ if(hdPacks.size>8){const o=hdPacks.values().next().value;hdPacks.delete(o);for(let j=0;j<5;j++){const im=hd.get(o*5+j);if(im)URL.revokeObjectURL(im.src);hd.delete(o*5+j)}}
+}
+const frame=()=>mod(Math.round(angle/STEP),N)
+function nearest(i){for(let d=0;d<=N/2;d++){if(sd[mod(i+d,N)])return mod(i+d,N);if(sd[mod(i-d,N)])return mod(i-d,N)}return -1}
+function limit(){const S=Math.min(W,H*1.12)*zoom,mx=Math.max(0,(S-W)/2+20),my=Math.max(0,(S-H)/2+20);px=clamp(px,-mx,mx);py=clamp(py,-my,my)}
+function draw(){
+ const r=cv.width/W,i=frame(),h=hd.get(i),k=nearest(i),im=h||sd[k]
+ cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,W,H)
+ if(!im)return
+ const S=Math.min(W,H*1.12)*zoom,x=(W-S)/2+px,y=(H-S)/2+py+S*.028,[l,t]=golge[im===h?i:k]
+ // Yumuşak zemin gölgesi, ürünün o açıdaki genişliğini izler
+ const gx=x+(l+t)/2*S,gw=(t-l)*S*.56,gy=y+(.862+.018)*S,sh=getComputedStyle(root).getPropertyValue('--shade')
+ cx.save();cx.translate(gx,gy);cx.scale(1,.085);const g=cx.createRadialGradient(0,0,0,0,0,gw);g.addColorStop(0,`rgba(${sh},.38)`);g.addColorStop(.45,`rgba(${sh},.2)`);g.addColorStop(1,`rgba(${sh},0)`);cx.fillStyle=g;cx.fillRect(-gw,-gw,gw*2,gw*2);cx.restore()
+ cx.imageSmoothingQuality='high';cx.drawImage(im,x,y,S,S)
+ const a=i*STEP;stage.setAttribute('aria-valuenow',a);views.forEach((v,j)=>v.setAttribute('aria-pressed',Math.abs(mod(a-j*90+180,360)-180)<3))
+}
+function tick(t){
+ const dt=Math.min(40,t-last||16)/16.67;last=t;raf=0;let go=false
+ if(goal!==null){const d=goal-angle;if(Math.abs(d)<.4){angle=goal;goal=null}else{angle+=d*(1-Math.pow(.88,dt));go=true}}
+ else if(!grab){
+  if(playing){speed+=(.6-speed)*.08*dt;go=true}else speed*=Math.pow(.94,dt)
+  if(Math.abs(speed)>.03){angle+=speed*dt;go=true}else speed=0
+ }
+ if(Math.abs(zoomTo-zoom)>.004){const k=1-Math.pow(.82,dt),z=zoom+(zoomTo-zoom)*k;px*=z/zoom;py*=z/zoom;zoom=z;go=true}else zoom=zoomTo
+ limit();draw()
+ if(go){clearTimeout(idle);idle=0;wake()}else if(!idle)idle=setTimeout(()=>{idle=0;sharpen()},90)
+}
+function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+function setZoom(z){zoomTo=clamp(z,1,3.2);const on=zoomTo>1.02;stage.classList.toggle('zoom',on);$('#zin').setAttribute('aria-pressed',on);$('#zin').textContent=on?'Uzaklaştır':'Yakınlaştır';wake()}
+function setPlay(p){playing=p;$('#play').setAttribute('aria-pressed',p);$('#play').textContent=p?'Durdur':'Oynat';if(p){last=0;goal=null}wake()}
+const quiet=()=>{$('#hint').style.opacity=0}
+function hold(){const p=[...pts.values()];grab=p.length?{x:p[0].x,y:p[0].y,a:angle,px,py,z:zoom,d:p[1]?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0,t:performance.now(),lx:p[0].x}:null}
+stage.onpointerdown=e=>{if(e.button)return;stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});goal=null;speed=0;if(playing)setPlay(false);quiet();hold();stage.classList.toggle('zoom',pts.size>1||zoomTo>1.02)}
+stage.onpointermove=e=>{
+ if(!pts.has(e.pointerId)||!grab)return
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()]
+ if(p[1]){zoom=clamp(grab.z*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/Math.max(20,grab.d),1,3.2);setZoom(zoom);px=grab.px*zoom/grab.z;py=grab.py*zoom/grab.z}
+ else if(zoomTo>1.02){px=grab.px+p[0].x-grab.x;py=grab.py+p[0].y-grab.y}
+ else{const k=230/Math.min(W,H),now=performance.now(),dt=Math.max(4,now-grab.t);angle=grab.a+(p[0].x-grab.x)*k*YON;speed=speed*.6+.4*(p[0].x-grab.lx)*k*YON/dt*16.67;grab.t=now;grab.lx=p[0].x}
+ wake()}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{
+ if(!pts.delete(e.pointerId))return
+ if(performance.now()-(grab?.t||0)>90||zoomTo>1.02||calm)speed=0;speed=clamp(speed,-9,9);hold();last=0;wake()}
+stage.ondblclick=()=>setZoom(zoomTo>1.02?1:2.2)
+stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&zoomTo<=1.02)return;e.preventDefault();setZoom(zoomTo*Math.exp(-e.deltaY*.004))},{passive:false})
+stage.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();quiet();setPlay(false);speed=0;goal=null;angle=(Math.round(angle/STEP)+d*YON)*STEP;wake()}
+ if(e.key==='+'||e.key==='=')setZoom(zoomTo*1.4);if(e.key==='-')setZoom(zoomTo/1.4)}
+views.forEach((v,j)=>v.onclick=()=>{quiet();setPlay(false);speed=0;last=0;goal=angle+mod(j*90-angle+180,360)-180;if(calm){angle=goal;goal=null}wake()})
+$('#play').onclick=()=>{quiet();setPlay(!playing)};$('#zin').onclick=()=>setZoom(zoomTo>1.02?1:2.2)
+function ground(z){root.dataset.zemin=z;swatches.forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));try{localStorage.zemin=z}catch{}wake()}
+swatches.forEach(b=>b.onclick=()=>ground(b.dataset.z))
+let z0='acik';try{z0=localStorage.zemin||z0}catch{};ground(['acik','gul','gece'].includes(z0)?z0:'acik')
+const ro=new ResizeObserver(()=>{W=stage.clientWidth||1;H=stage.clientHeight||1;const r=Math.min(3,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;limit();draw()});ro.observe(stage)
+window.kareler={};window.hdler={};sharpen()
+;(async()=>{try{for(const k of[0,2,1,3])await pack(k);$('#load').style.opacity=0}catch(e){$('#hint').textContent='Görüntüler yüklenemedi. Sayfayı yenileyin.';$('#hint').style.opacity=1}})()
+}
+</script></body></html>
